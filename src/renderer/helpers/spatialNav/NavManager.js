@@ -438,6 +438,17 @@ export function scrollPageToTopAnimated() {
 }
 
 /**
+ * Whether motion is off: the "Disable Animations" setting (the `noAnimations`
+ * class on <html>) or the system's reduced motion preference. JS animations
+ * jump straight to their end when it is.
+ * @returns {boolean}
+ */
+export function animationsDisabled() {
+  return document.documentElement.classList.contains('noAnimations') ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+/**
  * @param {Element} scroller
  * @param {number} delta
  * @param {() => void} [onEnd] - not called when there is nothing to scroll,
@@ -455,7 +466,7 @@ function animateScrollBy(scroller, delta, onEnd, durationFactor = 1) {
 
   if (Math.abs(target - start) < 1) { return }
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (animationsDisabled()) {
     scroller.scrollTop = target
     return
   }

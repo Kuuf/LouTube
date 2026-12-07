@@ -246,6 +246,7 @@ import FtSubscribeButton from '../FtSubscribeButton/FtSubscribeButton.vue'
 import store from '../../store/index'
 
 import { formatNumber } from '../../helpers/utils'
+import { animationsDisabled } from '../../helpers/spatialNav/NavManager'
 
 const props = defineProps({
   id: {
@@ -351,6 +352,11 @@ function animateTabsScroll(element, target) {
   const start = element.scrollLeft
   const distance = target - start
   if (Math.abs(distance) < 1) { return }
+
+  if (animationsDisabled()) {
+    element.scrollLeft = target
+    return
+  }
 
   const startTime = performance.now()
   const step = (now) => {

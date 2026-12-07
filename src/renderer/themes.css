@@ -2152,6 +2152,19 @@ a:visited {
   }
 }
 
+/* The "Disable Animations" setting (settings.js puts the class on <html>):
+   no transitions or animations anywhere, focus looks, highlights and
+   skeleton shimmer included. The JS scroll animations check it too
+   (NavManager.js `animationsDisabled`). */
+/* stylelint-disable-next-line no-descending-specificity -- different properties than the theme rules */
+.noAnimations *,
+.noAnimations *::before,
+.noAnimations *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
 /* No visible scrollbars anywhere (TV app: scrolling follows the remote's
    focus). Scrolling itself still works. `scrollbar-width` is the standard,
    the pseudo element covers older Android WebViews. */

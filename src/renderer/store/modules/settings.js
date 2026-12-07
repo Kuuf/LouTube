@@ -177,6 +177,7 @@ const state = {
   defaultSkipInterval: 5,
   defaultViewingMode: 'default',
   defaultVideoFormat: 'dash',
+  disableAnimations: false,
   disableSmoothScrolling: false,
   disableChannelLinks: false,
   displayVideoPlayButton: true,
@@ -406,6 +407,12 @@ const sideEffectHandlers = {
     sessionStorage.setItem('volume', value)
     value === 0 ? sessionStorage.setItem('muted', 'true') : sessionStorage.setItem('muted', 'false')
     sessionStorage.setItem('defaultVolume', value)
+  },
+
+  disableAnimations: (_, value) => {
+    // Read by CSS (themes.css) and by the JS animations (NavManager.js
+    // `animationsDisabled`)
+    document.documentElement.classList.toggle('noAnimations', value)
   },
 
   uiScale: (_, value) => {

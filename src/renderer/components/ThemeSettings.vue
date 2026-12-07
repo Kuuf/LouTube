@@ -17,6 +17,12 @@
           @change="handleExpandSideBar"
         />
         <FtToggleSwitch
+          :label="$t('Settings.Theme Settings.Disable Animations')"
+          compact
+          :default-value="disableAnimations"
+          @change="updateDisableAnimations"
+        />
+        <FtToggleSwitch
           v-if="usingElectron"
           :label="$t('Settings.Theme Settings.Disable Smooth Scrolling')"
           compact
@@ -114,6 +120,16 @@ function handleExpandSideBar(value) {
   }
 
   store.dispatch('updateExpandSideBar', value)
+}
+
+/** @type {import('vue').ComputedRef<boolean>} */
+const disableAnimations = computed(() => store.getters.getDisableAnimations)
+
+/**
+ * @param {boolean} value
+ */
+function updateDisableAnimations(value) {
+  store.dispatch('updateDisableAnimations', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */
