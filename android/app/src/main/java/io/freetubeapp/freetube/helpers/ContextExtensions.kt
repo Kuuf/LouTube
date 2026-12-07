@@ -24,7 +24,9 @@ import io.freetubeapp.freetube.MediaControlsReceiver
 import io.freetubeapp.freetube.R
 import java.io.File
 
-fun Context.createNotificationChannel(channelId: String): NotificationChannel {
+/** Notification channels exist from Android 8 (API 26); below that there is nothing to create. */
+fun Context.createNotificationChannel(channelId: String): NotificationChannel? {
+  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return null
   val notificationManager = NotificationManagerCompat.from(this)
   val channel = notificationManager.getNotificationChannel(channelId, "Media Controls")
     ?: NotificationChannel(channelId, "Media Controls", NotificationManager.IMPORTANCE_MIN)
@@ -163,11 +165,20 @@ fun Context.getPlayPause(state: Int): Notification.Action {
   }
 }
 
+/** Notification.Builder with a channel from Android 8 (API 26), without one below (Fire OS 6 is Android 7.1). */
+fun Context.notificationBuilder(channelId: String): Notification.Builder =
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    Notification.Builder(this, channelId)
+  } else {
+    @Suppress("DEPRECATION")
+    Notification.Builder(this)
+  }
+
 fun Context.createNotification(session: MediaSession, channelId: String, state: Int): Notification {
   val style = Notification.MediaStyle()
     .setMediaSession(session.sessionToken).setShowActionsInCompactView(0, 1, 2)
 
-  return Notification.Builder(this, channelId)
+  return notificationBuilder(channelId)
     .setStyle(style)
     .setSmallIcon(R.drawable.ic_media_notification_icon)
     .setContentIntent(

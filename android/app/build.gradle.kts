@@ -53,7 +53,8 @@ android {
     }
     defaultConfig {
         applicationId = versionInfo.appId
-        minSdk = 29
+        // 29 by default. Fire TV Stick 4K (1st gen, Fire OS 6) is Android 7.1: build with -PloutubeMinSdk=25
+        minSdk = (project.findProperty("loutubeMinSdk") as String?)?.toInt() ?: 29
         targetSdk = 34
         versionCode = versionInfo.versionCode
         versionName = versionInfo.version

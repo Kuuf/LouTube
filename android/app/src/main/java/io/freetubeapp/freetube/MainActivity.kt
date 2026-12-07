@@ -2,6 +2,7 @@ package io.freetubeapp.freetube
 
 import android.content.Intent
 import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import io.freetubeapp.freetube.activities.FreeTubeActivity
@@ -52,7 +53,9 @@ class MainActivity: FreeTubeActivity() {
     state.darkMode = resources.configuration.isDarkMode()
 
     // allow fullscreen shaka player to use whole window width
-    window.attributes.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+      window.attributes.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+    }
 
   }
 

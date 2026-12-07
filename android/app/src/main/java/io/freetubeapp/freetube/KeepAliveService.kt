@@ -6,7 +6,9 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.ComponentName
 import android.content.Intent
+import android.os.Build
 import android.os.IBinder
+import io.freetubeapp.freetube.helpers.notificationBuilder
 import androidx.core.app.NotificationManagerCompat
 
 class KeepAliveService : Service() {
@@ -18,12 +20,14 @@ class KeepAliveService : Service() {
   }
   override fun onCreate() {
     super.onCreate()
-    val notificationManager = NotificationManagerCompat.from(applicationContext)
-    val channel = NotificationChannel(CHANNEL_ID, "Keep Alive", NotificationManager.IMPORTANCE_MIN)
-    notificationManager.createNotificationChannel(channel)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      val notificationManager = NotificationManagerCompat.from(applicationContext)
+      val channel = NotificationChannel(CHANNEL_ID, "Keep Alive", NotificationManager.IMPORTANCE_MIN)
+      notificationManager.createNotificationChannel(channel)
+    }
 
     startForeground(1,
-      Notification.Builder(this.applicationContext, CHANNEL_ID)
+      applicationContext.notificationBuilder(CHANNEL_ID)
         .setContentTitle("FreeTube is running in the background.")
         .setCategory(Notification.CATEGORY_SERVICE)
         .setSmallIcon(R.drawable.ic_media_notification_icon)
